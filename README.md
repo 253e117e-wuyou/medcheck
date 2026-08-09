@@ -1,5 +1,7 @@
 # MedCheck
 
+[![test](https://github.com/253e117e-wuyou/medcheck/actions/workflows/test.yml/badge.svg)](https://github.com/253e117e-wuyou/medcheck/actions/workflows/test.yml)
+
 MedCheck is a simple command-line application for managing daily medication schedules.
 
 Users can register the name of a medication, when it should be taken, and the dosage. They can also mark medications as completed and display only medications that have not yet been taken.
