@@ -24,3 +24,10 @@ class MedicationSchedule:
 
     def add_medication(self, medication: Medication) -> None:
         self.medications.append(medication)
+
+    def get_by_timing(self, timing: str) -> list[Medication]:
+        return [
+            medication
+            for medication in self.medications
+            if medication.timing == timing
+        ]
