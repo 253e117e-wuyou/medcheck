@@ -11,3 +11,6 @@ class Medication:
         self.timing = timing
         self.dose = dose
         self.completed = False
+
+    def mark_completed(self) -> None:
+        self.completed = True
