@@ -52,6 +52,9 @@ def main() -> None:
         elif choice == "3":
             prompt_mark_completed(schedule)
 
+        elif choice == "4":
+            print(format_pending_schedule(schedule))
+
         elif choice == "0":
             print("終了します。")
             break
@@ -99,3 +102,18 @@ def prompt_mark_completed(schedule: MedicationSchedule) -> None:
 
     schedule.medications[index].mark_completed()
     print("服薬済みにしました。")
+
+
+def format_pending_schedule(schedule: MedicationSchedule) -> str:
+    """未服用の服薬予定だけを表示用の文字列に変換します。"""
+    pending = schedule.get_pending()
+
+    lines = ["未服用の服薬予定"]
+
+    if not pending:
+        lines.append("未服用の服薬予定はありません。")
+    else:
+        for medication in pending:
+            lines.append(format_medication(medication))
+
+    return "\n".join(lines)

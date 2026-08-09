@@ -2,6 +2,7 @@ from medcheck import Medication, MedicationSchedule
 from medcheck.cli import (
     format_medication,
     format_schedule,
+    format_pending_schedule,
     menu_text,
     main,
     prompt_add_medication,
@@ -205,3 +206,59 @@ def test_main_mark_medication_completed(monkeypatch, capsys):
 
     assert "服薬済みにしました。" in output
     assert "[x] ビタミンC | 朝食後 | 1錠" in output
+
+
+def test_format_pending_schedule():
+    schedule = MedicationSchedule()
+
+    med1 = Medication(
+        name="胃薬",
+        timing="朝食前",
+        dose="1錠",
+    )
+
+    med2 = Medication(
+        name="ビタミンC",
+        timing="朝食後",
+        dose="1錠",
+    )
+    med2.mark_completed()
+
+    schedule.add_medication(med1)
+    schedule.add_medication(med2)
+
+    result = format_pending_schedule(schedule)
+
+    assert "胃薬" in result
+    assert "ビタミンC" not in result
+
+
+def test_main_show_pending_medications(monkeypatch, capsys):
+    answers = iter([
+        "1",
+        "胃薬",
+        "朝食前",
+        "1錠",
+        "1",
+        "ビタミンC",
+        "朝食後",
+        "1錠",
+        "3",
+        "2",
+        "4",
+        "0",
+    ])
+
+    monkeypatch.setattr(
+        "builtins.input",
+        lambda _: next(answers),
+    )
+
+    main()
+
+    output = capsys.readouterr().out
+
+    pending_section = output.split("未服用の服薬予定")[-1]
+
+    assert "胃薬" in pending_section
+    assert "ビタミンC" not in pending_section
