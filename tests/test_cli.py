@@ -262,3 +262,22 @@ def test_main_show_pending_medications(monkeypatch, capsys):
 
     assert "胃薬" in pending_section
     assert "ビタミンC" not in pending_section
+
+
+def test_main_rejects_invalid_choice(monkeypatch, capsys):
+    answers = iter([
+        "9",
+        "0",
+    ])
+
+    monkeypatch.setattr(
+        "builtins.input",
+        lambda _: next(answers),
+    )
+
+    main()
+
+    output = capsys.readouterr().out
+
+    assert "無効な選択です。0〜4を入力してください。" in output
+    assert "終了します。" in output

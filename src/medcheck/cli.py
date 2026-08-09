@@ -59,6 +59,9 @@ def main() -> None:
             print("終了します。")
             break
 
+        else:
+            print("無効な選択です。0〜4を入力してください。")
+
 
 def prompt_add_medication(schedule: MedicationSchedule) -> None:
     """ユーザー入力から服薬予定を追加します。"""
