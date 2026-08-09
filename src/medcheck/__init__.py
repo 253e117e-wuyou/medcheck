@@ -31,3 +31,10 @@ class MedicationSchedule:
             for medication in self.medications
             if medication.timing == timing
         ]
+
+    def get_pending(self) -> list[Medication]:
+        return [
+            medication
+            for medication in self.medications
+            if not medication.completed
+        ]
