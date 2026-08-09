@@ -14,3 +14,13 @@ class Medication:
 
     def mark_completed(self) -> None:
         self.completed = True
+
+
+class MedicationSchedule:
+    """複数の服薬予定を管理します。"""
+
+    def __init__(self) -> None:
+        self.medications: list[Medication] = []
+
+    def add_medication(self, medication: Medication) -> None:
+        self.medications.append(medication)

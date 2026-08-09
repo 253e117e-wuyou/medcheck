@@ -1,4 +1,4 @@
-from medcheck import Medication
+from medcheck import Medication, MedicationSchedule
 
 
 def test_create_medication():
@@ -24,3 +24,17 @@ def test_mark_medication_as_completed():
     medication.mark_completed()
 
     assert medication.completed is True
+
+
+def test_add_medication_to_schedule():
+    schedule = MedicationSchedule()
+
+    medication = Medication(
+        name="ビタミンC",
+        timing="朝食後",
+        dose="1錠",
+    )
+
+    schedule.add_medication(medication)
+
+    assert schedule.medications == [medication]
