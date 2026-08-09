@@ -36,12 +36,17 @@ def menu_text() -> str:
 
 def main() -> None:
     """MedCheck のコマンドライン画面を起動します。"""
+    schedule = MedicationSchedule()
+
     while True:
         print(menu_text())
 
         choice = input("\n選択してください: ")
 
-        if choice == "0":
+        if choice == "1":
+            prompt_add_medication(schedule)
+
+        elif choice == "0":
             print("終了します。")
             break
 

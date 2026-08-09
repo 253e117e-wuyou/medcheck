@@ -111,3 +111,25 @@ def test_prompt_add_medication(monkeypatch, capsys):
 
     output = capsys.readouterr().out
     assert "追加しました。" in output
+
+
+def test_main_add_medication(monkeypatch, capsys):
+    answers = iter([
+        "1",
+        "ビタミンC",
+        "朝食後",
+        "1錠",
+        "0",
+    ])
+
+    monkeypatch.setattr(
+        "builtins.input",
+        lambda _: next(answers),
+    )
+
+    main()
+
+    output = capsys.readouterr().out
+
+    assert "追加しました。" in output
+    assert "終了します。" in output
