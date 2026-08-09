@@ -32,3 +32,15 @@ def menu_text() -> str:
         "4. 未服用のみ表示\n"
         "0. 終了"
     )
+
+
+def main() -> None:
+    """MedCheck のコマンドライン画面を起動します。"""
+    while True:
+        print(menu_text())
+
+        choice = input("\n選択してください: ")
+
+        if choice == "0":
+            print("終了します。")
+            break

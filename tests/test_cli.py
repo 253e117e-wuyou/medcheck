@@ -1,5 +1,5 @@
 from medcheck import Medication, MedicationSchedule
-from medcheck.cli import format_medication, format_schedule, menu_text
+from medcheck.cli import format_medication, format_schedule, menu_text, main
 
 
 def test_format_pending_medication():
@@ -67,3 +67,14 @@ def test_menu_text():
         "4. 未服用のみ表示\n"
         "0. 終了"
     )
+
+
+def test_main_exit(monkeypatch, capsys):
+    monkeypatch.setattr("builtins.input", lambda _: "0")
+
+    main()
+
+    output = capsys.readouterr().out
+
+    assert "MedCheck" in output
+    assert "終了します。" in output
