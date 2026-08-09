@@ -1,5 +1,5 @@
 from medcheck import Medication, MedicationSchedule
-from medcheck.cli import format_medication, format_schedule
+from medcheck.cli import format_medication, format_schedule, menu_text
 
 
 def test_format_pending_medication():
@@ -51,4 +51,19 @@ def test_format_schedule():
         "今日の服薬予定\n"
         "[ ] 胃薬 | 朝食前 | 1錠\n"
         "[x] ビタミンC | 朝食後 | 1錠"
+    )
+
+
+def test_menu_text():
+    result = menu_text()
+
+    assert result == (
+        "========================\n"
+        "        MedCheck\n"
+        "========================\n"
+        "1. 服薬予定を追加\n"
+        "2. 服薬予定を表示\n"
+        "3. 服薬済みにする\n"
+        "4. 未服用のみ表示\n"
+        "0. 終了"
     )

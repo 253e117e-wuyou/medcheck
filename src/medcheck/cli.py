@@ -18,3 +18,17 @@ def format_schedule(schedule: MedicationSchedule) -> str:
         lines.append(format_medication(medication))
 
     return "\n".join(lines)
+
+
+def menu_text() -> str:
+    """メインメニューの文字列を返します。"""
+    return (
+        "========================\n"
+        "        MedCheck\n"
+        "========================\n"
+        "1. 服薬予定を追加\n"
+        "2. 服薬予定を表示\n"
+        "3. 服薬済みにする\n"
+        "4. 未服用のみ表示\n"
+        "0. 終了"
+    )
