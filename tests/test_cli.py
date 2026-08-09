@@ -1,5 +1,5 @@
-from medcheck import Medication
-from medcheck.cli import format_medication
+from medcheck import Medication, MedicationSchedule
+from medcheck.cli import format_medication, format_schedule
 
 
 def test_format_pending_medication():
@@ -25,3 +25,30 @@ def test_format_completed_medication():
     result = format_medication(medication)
 
     assert result == "[x] 胃薬 | 朝食前 | 1錠"
+
+
+def test_format_schedule():
+    schedule = MedicationSchedule()
+
+    med1 = Medication(
+        name="胃薬",
+        timing="朝食前",
+        dose="1錠",
+    )
+    med2 = Medication(
+        name="ビタミンC",
+        timing="朝食後",
+        dose="1錠",
+    )
+    med2.mark_completed()
+
+    schedule.add_medication(med1)
+    schedule.add_medication(med2)
+
+    result = format_schedule(schedule)
+
+    assert result == (
+        "今日の服薬予定\n"
+        "[ ] 胃薬 | 朝食前 | 1錠\n"
+        "[x] ビタミンC | 朝食後 | 1錠"
+    )
