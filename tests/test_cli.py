@@ -1,5 +1,11 @@
 from medcheck import Medication, MedicationSchedule
-from medcheck.cli import format_medication, format_schedule, menu_text, main
+from medcheck.cli import (
+    format_medication,
+    format_schedule,
+    menu_text,
+    main,
+    prompt_add_medication,
+)
 
 
 def test_format_pending_medication():
@@ -78,3 +84,30 @@ def test_main_exit(monkeypatch, capsys):
 
     assert "MedCheck" in output
     assert "終了します。" in output
+
+
+def test_prompt_add_medication(monkeypatch, capsys):
+    schedule = MedicationSchedule()
+
+    answers = iter([
+        "ビタミンC",
+        "朝食後",
+        "1錠",
+    ])
+
+    monkeypatch.setattr(
+        "builtins.input",
+        lambda _: next(answers),
+    )
+
+    prompt_add_medication(schedule)
+
+    assert len(schedule.medications) == 1
+
+    medication = schedule.medications[0]
+    assert medication.name == "ビタミンC"
+    assert medication.timing == "朝食後"
+    assert medication.dose == "1錠"
+
+    output = capsys.readouterr().out
+    assert "追加しました。" in output

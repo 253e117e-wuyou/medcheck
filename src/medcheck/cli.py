@@ -44,3 +44,20 @@ def main() -> None:
         if choice == "0":
             print("終了します。")
             break
+
+
+def prompt_add_medication(schedule: MedicationSchedule) -> None:
+    """ユーザー入力から服薬予定を追加します。"""
+    name = input("薬の名前: ")
+    timing = input("服用タイミング: ")
+    dose = input("1回の量: ")
+
+    medication = Medication(
+        name=name,
+        timing=timing,
+        dose=dose,
+    )
+
+    schedule.add_medication(medication)
+
+    print("追加しました。")
