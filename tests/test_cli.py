@@ -133,3 +133,26 @@ def test_main_add_medication(monkeypatch, capsys):
 
     assert "追加しました。" in output
     assert "終了します。" in output
+
+
+def test_main_show_schedule(monkeypatch, capsys):
+    answers = iter([
+        "1",
+        "ビタミンC",
+        "朝食後",
+        "1錠",
+        "2",
+        "0",
+    ])
+
+    monkeypatch.setattr(
+        "builtins.input",
+        lambda _: next(answers),
+    )
+
+    main()
+
+    output = capsys.readouterr().out
+
+    assert "今日の服薬予定" in output
+    assert "[ ] ビタミンC | 朝食後 | 1錠" in output

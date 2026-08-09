@@ -46,6 +46,9 @@ def main() -> None:
         if choice == "1":
             prompt_add_medication(schedule)
 
+        elif choice == "2":
+            print(format_schedule(schedule))
+
         elif choice == "0":
             print("終了します。")
             break
