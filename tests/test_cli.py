@@ -5,6 +5,7 @@ from medcheck.cli import (
     menu_text,
     main,
     prompt_add_medication,
+    prompt_mark_completed,
 )
 
 
@@ -156,3 +157,51 @@ def test_main_show_schedule(monkeypatch, capsys):
 
     assert "今日の服薬予定" in output
     assert "[ ] ビタミンC | 朝食後 | 1錠" in output
+
+
+def test_prompt_mark_completed(monkeypatch, capsys):
+    schedule = MedicationSchedule()
+
+    medication = Medication(
+        name="ビタミンC",
+        timing="朝食後",
+        dose="1錠",
+    )
+    schedule.add_medication(medication)
+
+    monkeypatch.setattr(
+        "builtins.input",
+        lambda _: "1",
+    )
+
+    prompt_mark_completed(schedule)
+
+    assert medication.completed is True
+
+    output = capsys.readouterr().out
+    assert "服薬済みにしました。" in output
+
+
+def test_main_mark_medication_completed(monkeypatch, capsys):
+    answers = iter([
+        "1",
+        "ビタミンC",
+        "朝食後",
+        "1錠",
+        "3",
+        "1",
+        "2",
+        "0",
+    ])
+
+    monkeypatch.setattr(
+        "builtins.input",
+        lambda _: next(answers),
+    )
+
+    main()
+
+    output = capsys.readouterr().out
+
+    assert "服薬済みにしました。" in output
+    assert "[x] ビタミンC | 朝食後 | 1錠" in output

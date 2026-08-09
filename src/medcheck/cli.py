@@ -49,6 +49,9 @@ def main() -> None:
         elif choice == "2":
             print(format_schedule(schedule))
 
+        elif choice == "3":
+            prompt_mark_completed(schedule)
+
         elif choice == "0":
             print("終了します。")
             break
@@ -69,3 +72,30 @@ def prompt_add_medication(schedule: MedicationSchedule) -> None:
     schedule.add_medication(medication)
 
     print("追加しました。")
+
+
+def prompt_mark_completed(schedule: MedicationSchedule) -> None:
+    """選択した服薬予定を服薬済みにします。"""
+    if not schedule.medications:
+        print("服薬予定がありません。")
+        return
+
+    print("服薬済みにする項目を選んでください。")
+
+    for number, medication in enumerate(schedule.medications, start=1):
+        print(f"{number}. {format_medication(medication)}")
+
+    choice = input("番号: ")
+
+    if not choice.isdigit():
+        print("無効な番号です。")
+        return
+
+    index = int(choice) - 1
+
+    if index < 0 or index >= len(schedule.medications):
+        print("無効な番号です。")
+        return
+
+    schedule.medications[index].mark_completed()
+    print("服薬済みにしました。")
