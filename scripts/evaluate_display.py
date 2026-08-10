@@ -64,10 +64,7 @@ def main() -> None:
 
     Path("figures").mkdir(exist_ok=True)
 
-    plt.savefig(
-        "figures/pending_view_effect.png",
-        dpi=200,
-    )
+    plt.savefig("figures/pending_view_effect.pdf")
 
     plt.close()
 
