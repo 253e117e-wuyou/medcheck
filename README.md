@@ -23,7 +23,7 @@ This project uses `uv` for Python project and dependency management.
 Clone the repository and install the dependencies:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/253e117e-wuyou/medcheck.git
 cd medcheck
 uv sync
 ```
